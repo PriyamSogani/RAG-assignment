@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.env
+
+# IDE/editor files
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Distribution files
+build/
+dist/
+*.egg-info/
+
+# FAISS index files (if generated locally)
+faiss_index/
+
+# uploads should not be committed
+uploads/
+
+# Logs
+*.log
+
+# Misc
+pip-log.txt
+pip-delete-this-directory.txt

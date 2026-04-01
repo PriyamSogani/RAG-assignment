@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* ── Base overrides ─────────────────────────────────────────────── */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #0a0a0f;
+  color: #e5e5e5;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar styling */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Ambient glow background ───────────────────────────────────── */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-glow::before,
+.bg-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+}
+.bg-glow::before {
+  width: 600px;
+  height: 600px;
+  background: #7c3aed;
+  top: -200px;
+  right: -100px;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.bg-glow::after {
+  width: 500px;
+  height: 500px;
+  background: #d946ef;
+  bottom: -150px;
+  left: -100px;
+  animation: drift 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(60px, 40px);
+  }
+}
